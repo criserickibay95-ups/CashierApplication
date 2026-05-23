@@ -20,30 +20,33 @@ namespace CashierApplication
             InitializeComponent();
         }
 
-        private void button3_Click(object sender, EventArgs e)
-        {
-            string name = textBox1.Text;
-            double price = Convert.ToDouble(textBox2.Text);
-            int quantity = Convert.ToInt32(textBox4.Text);
-            double discount = Convert.ToDouble(textBox3.Text);
+    		private void button3_Click(object sender, EventArgs e)
+		{
+			string name = textBox1.Text;
+			double price;
+			int quantity;
+			double discount;
+			if (double.TryParse(textBox2.Text, out price) &&
+				int.TryParse(textBox4.Text, out quantity) &&
+				double.TryParse(textBox3.Text, out discount))
+			{
+				item = new DiscountedItem(name, price, quantity, discount);
+				label5.Text = "Total amount: " + item.GetTotalPrice().ToString("0.00");
+			}
+			else
+			{
+				MessageBox.Show("Please type numbers for Price, Quantity, and Discount.");
+			}
+		}
 
-            discountedItem = new DiscountedItem(name, price, quantity, discount);
+		private void button4_Click(object sender, EventArgs e)
+		{
+			if (item != null)
+			{
+				double payment = Convert.ToDouble(textBox5.Text);
+				item.SetPayment(payment);
 
-            double totalAmount = discountedItem.GetTotalPrice();
-
-            label5.Text = totalAmount.ToString("0.00");
-        }
-
-        private void button4_Click(object sender, EventArgs e)
-        {
-            double payment = Convert.ToDouble(textBox5.Text);
-
-            discountedItem.SetPayment(payment);
-
-            label10.Text = discountedItem.GetChange().ToString("0.00");
-
-        }
-
-
-    }
-}
+				label10.Text = "Change: " + item.GetChange().ToString("0.00");
+			}
+		    }
+	   } }
